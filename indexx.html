@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harshil G — Portfolio</title>
+<meta name="description" content="Harshil G — Computer Science Engineer. Python, automation, and full-stack projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1d1d1f;
+    --ink-soft:#242527;
+    --warm-white:#FAF6EF;
+    --paper:#FFFFFF;
+    --bg-blue:#5883a0;
+    --bg-blue-2:#1e6292;
+    --blue:#6d9bbf;
+    --blue-deep:#345a7c;
+    --blue-tint: rgba(255,255,255,0.4);
+    --blue-tint-2: rgba(255,255,255,0.6);
+    --chip-bg: rgba(46,111,168,0.12);
+    --chip-bg-2: rgba(46,111,168,0.2);
+    --line: rgba(29,29,31,0.1);
+    --glass-bg: rgba(250,246,239,0.55);
+    --glass-border: rgba(255,255,255,0.75);
+    --glass-shadow: 0 8px 32px -12px rgba(20,50,80,0.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:linear-gradient(180deg, var(--bg-blue) 0%, var(--bg-blue-2) 100%);
+    color:var(--ink);
+    font-family:'DM Sans', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+  h1,h2,h3,h4{ font-family:'Space Grotesk', sans-serif; letter-spacing:-0.02em; color:var(--ink); }
+  a{ color:inherit; text-decoration:none; }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--blue-deep); outline-offset:3px; }
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+  .narrow{max-width:680px; margin:0 auto; padding:0 32px;}
+
+  /* Ambient color blobs behind glass — gives the frosted panels something to refract */
+  .blob{ position:fixed; border-radius:50%; filter:blur(80px); z-index:-1; pointer-events:none; opacity:0.5; }
+  .blob-1{ width:560px; height:560px; background:var(--warm-white); top:-180px; left:-140px; }
+  .blob-2{ width:480px; height:480px; background:#ffffff; top:540px; right:-180px; opacity:0.4; }
+  .blob-3{ width:520px; height:520px; background:var(--warm-white); bottom:-160px; left:8%; }
+
+  /* NAV — liquid glass */
+  header{
+    position:fixed; top:16px; left:0; right:0; z-index:100;
+    display:flex; justify-content:center;
+  }
+  nav.glassbar{
+    position:relative;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:40px;
+    background:linear-gradient(120deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.32) 45%, rgba(255,255,255,0.5) 100%);
+    backdrop-filter:blur(28px) saturate(200%);
+    -webkit-backdrop-filter:blur(28px) saturate(200%);
+    border:1px solid rgba(255,255,255,0.55);
+    box-shadow:
+      0 10px 36px -14px rgba(20,50,80,0.28),
+      inset 0 1px 0 rgba(255,255,255,0.85),
+      inset 0 -1px 0 rgba(255,255,255,0.15);
+    border-radius:999px;
+    padding:12px 24px;
+    max-width:calc(1120px - 64px);
+    width:calc(100% - 64px);
+    overflow:hidden;
+  }
+  nav.glassbar::before{
+    content:"";
+    position:absolute; inset:0; border-radius:999px; pointer-events:none;
+    background:linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.55) 48%, transparent 66%);
+    background-size:220% 100%;
+    animation:navSheen 9s ease-in-out infinite;
+    mix-blend-mode:overlay;
+  }
+  @keyframes navSheen{
+    0%{ background-position:140% 0; }
+    50%{ background-position:-40% 0; }
+    100%{ background-position:140% 0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    nav.glassbar::before{ animation:none; }
+  }
+  .brand{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14.5px; color:var(--ink); }
+  .navlinks{ display:flex; gap:26px; list-style:none; }
+  .navlinks a{ position:relative; color:var(--ink-soft); font-size:13px; font-weight:500; padding-bottom:2px; }
+  .navlinks a::after{
+    content:""; position:absolute; left:0; bottom:-3px; width:0; height:1.5px;
+    background:var(--blue-deep); transition:width .25s ease;
+  }
+  .navlinks a:hover{ color:var(--ink); }
+  .navlinks a:hover::after{ width:100%; }
+  @media(max-width:680px){ .navlinks{display:none;} }
+
+  section{ position:relative; padding:120px 0; }
+
+  /* HERO */
+  .hero{ padding:200px 0 120px; text-align:center; }
+  .eyebrow{
+    display:inline-block;
+    font-size:12.5px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--blue-deep); font-weight:700; margin-bottom:26px;
+    background:var(--chip-bg); padding:7px 16px; border-radius:999px;
+  }
+  .hero h1{
+    font-size:clamp(48px, 8.6vw, 104px);
+    font-weight:700; line-height:0.98; margin-bottom:20px;
+  }
+  .hero .role{ font-size:clamp(17px,2.4vw,23px); color:var(--ink-soft); font-weight:500; margin-bottom:26px; }
+  .hero .summary{ max-width:600px; margin:0 auto 46px; color:var(--ink-soft); font-size:16.5px; }
+  .hero-actions{ display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; }
+
+  .btn{
+    position:relative; overflow:hidden;
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14.5px;
+    padding:14px 28px; border-radius:999px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn::before{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.5) 50%, transparent 80%);
+    transform:translateX(-120%); transition:transform .6s ease;
+  }
+  .btn:hover::before{ transform:translateX(120%); }
+  .btn-primary{ background:var(--ink); color:var(--warm-white); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 28px -12px rgba(29,29,31,0.35); }
+  .btn-glass{
+    background:var(--glass-bg); color:var(--ink);
+    border:1px solid var(--glass-border);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    box-shadow:var(--glass-shadow);
+  }
+  .btn-glass:hover{ transform:translateY(-2px); background:rgba(255,255,255,0.75); }
+
+  /* SECTION HEADS */
+  .sec-eyebrow{
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--ink-soft); font-weight:700; margin-bottom:14px; display:block; text-align:center;
+  }
+  .sec-title{ font-size:clamp(30px,4.2vw,46px); font-weight:700; text-align:center; margin-bottom:20px; }
+  .sec-sub{ text-align:center; color:var(--ink-soft); font-size:16.5px; max-width:600px; margin:0 auto; }
+
+  /* GLASS CARD base */
+  .glass{
+    background:var(--glass-bg);
+    backdrop-filter:blur(18px) saturate(160%);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    border:1px solid var(--glass-border);
+    box-shadow:var(--glass-shadow);
+    border-radius:24px;
+  }
+
+  /* ABOUT */
+  .about-body{ margin-top:56px; display:grid; grid-template-columns:1.3fr 1fr; gap:28px; }
+  .about-body p{ color:var(--ink-soft); font-size:16.5px; margin-bottom:16px; }
+  .about-text{ padding:8px 4px; }
+  .edu-card{ padding:26px 28px; }
+  .edu-item{ padding:14px 0; border-bottom:1px solid var(--line); }
+  .edu-item:last-child{ border-bottom:none; }
+  .edu-item h4{ font-size:15.5px; font-weight:600; margin-bottom:3px; }
+  .edu-item .meta{ font-size:13px; color:var(--ink-soft); }
+  @media(max-width:760px){ .about-body{ grid-template-columns:1fr; } }
+
+  /* EXPERIENCE */
+  .stat-panel{ margin-top:64px; padding:56px 48px; display:grid; grid-template-columns:auto 1fr; gap:44px; align-items:center; }
+  .stat-num{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(64px,9vw,120px); line-height:0.9; color:var(--blue-deep); }
+  .stat-text h3{ font-size:21px; margin-bottom:10px; }
+  .stat-text p{ color:var(--ink-soft); font-size:15.5px; max-width:520px; margin-bottom:10px; }
+  .role-line{ font-size:13.5px; color:var(--blue-deep); font-weight:600; margin-top:16px; }
+  @media(max-width:700px){ .stat-panel{ grid-template-columns:1fr; gap:18px; padding:40px 30px; } }
+
+  /* PROJECTS */
+  .proj-list{ margin-top:64px; display:flex; flex-direction:column; gap:22px; }
+  .proj-card{
+    padding:40px 42px;
+    display:grid; grid-template-columns:0.9fr 1.4fr; gap:44px; align-items:start;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .proj-card:hover{ transform:translateY(-4px); background:rgba(255,255,255,0.72); box-shadow:0 22px 44px -20px rgba(29,29,31,0.2); }
+  .proj-index{ font-family:'Space Grotesk',sans-serif; font-size:13px; color:var(--blue-deep); font-weight:700; margin-bottom:10px; }
+  .proj-card h3{ font-size:clamp(22px,2.8vw,28px); font-weight:700; margin-bottom:6px; }
+  .proj-date{ font-size:12.5px; color:var(--ink-soft); }
+  .proj-card ul{ list-style:none; margin:14px 0; }
+  .proj-card li{ color:var(--ink-soft); font-size:15px; margin-bottom:9px; padding-left:18px; position:relative; }
+  .proj-card li::before{ content:"—"; position:absolute; left:0; color:var(--blue-deep); }
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{ font-size:11.5px; font-weight:600; color:var(--blue-deep); background:var(--chip-bg); padding:5px 12px; border-radius:999px; transition:background .2s ease; }
+  .proj-card:hover .tag{ background:var(--chip-bg-2); }
+  @media(max-width:760px){ .proj-card{ grid-template-columns:1fr; gap:14px; padding:30px 26px; } }
+
+  /* SKILLS */
+  .skill-grid{ margin-top:60px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .skill-col{ padding:26px 22px; transition:transform .2s ease, background .2s ease; }
+  .skill-col:hover{ transform:translateY(-3px); background:rgba(255,255,255,0.72); }
+  .skill-col h4{ font-size:12.5px; text-transform:uppercase; letter-spacing:0.07em; color:var(--blue-deep); margin-bottom:14px; font-weight:700; }
+  .skill-col ul{ list-style:none; }
+  .skill-col li{ font-size:14px; color:var(--ink-soft); margin-bottom:9px; }
+  @media(max-width:820px){ .skill-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:480px){ .skill-grid{ grid-template-columns:1fr; } }
+
+  /* CERTS */
+  .cert-grid{ margin-top:56px; display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .cert-card{ padding:32px 30px; transition:transform .2s ease, background .2s ease; }
+  .cert-card:hover{ transform:translateY(-4px); background:rgba(255,255,255,0.72); }
+  .cert-card h4{ font-size:17.5px; font-weight:700; margin-bottom:8px; }
+  .cert-card .meta{ font-size:13px; color:var(--blue-deep); font-weight:600; margin-bottom:14px; }
+  .cert-card p{ font-size:14.5px; color:var(--ink-soft); }
+  @media(max-width:700px){ .cert-grid{ grid-template-columns:1fr; } }
+
+  /* CTA */
+  .cta{ text-align:center; padding-bottom:100px; }
+  .cta-panel{ padding:70px 40px; }
+  .cta h2{ font-size:clamp(30px,4.6vw,50px); margin-bottom:16px; }
+  .cta p{ color:var(--ink-soft); font-size:16.5px; margin-bottom:36px; }
+
+  /* FOOTER */
+  footer{ padding:44px 0 36px; border-top:1px solid var(--line); }
+  footer .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:18px; align-items:center; }
+  .flinks{ display:flex; gap:22px; flex-wrap:wrap; }
+  .flinks a{ font-size:13px; color:var(--ink-soft); transition:color .2s ease; }
+  .flinks a:hover{ color:var(--blue-deep); }
+  .fine{ font-size:12px; color:var(--ink-soft); opacity:0.7; }
+
+  .reveal{ opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+    .btn::before{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<header>
+  <nav class="glassbar wrap">
+    <div class="brand">HARSHIL G</div>
+    <ul class="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Portfolio</span>
+    <h1>Harshil G</h1>
+    <p class="role">Computer Science Engineer — Software &amp; Automation</p>
+    <p class="summary">CS graduate with hands-on experience across software development, web applications, and data analysis — from production tooling at CSIR–NAL to end-to-end projects spanning frontend, backend automation, REST APIs, and databases.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="resume.pdf" download>Download Résumé</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap reveal">
+   
+    <h2 class="sec-title">About.</h2>
+   
+    <p class="sec-sub">Comfortable across the stack — Java, Python, SQL, Gen AI and JavaScript — with a habit of turning manual, error-prone processes into reliable, repeatable pipelines.</p>
+    <div class="about-body">
+      <div class="about-text">
+        <p>Contributed to production-grade tooling at CSIR–NAL and built end-to-end projects spanning frontend development, backend automation, REST API integration, and database management.</p>
+        <p>Passionate about developing scalable, user-focused applications with clean, maintainable code. Continuously expanding my technical expertise while seeking opportunities to build impactful software and grow as a software engineer.</p>
+      </div>
+      <div class="edu-card glass">
+        <div class="edu-item">
+          <h4>B.Tech, Computer Science Engineering</h4>
+          <div class="meta">Presidency University, Bengaluru · 2022 – 2026</div>
+        </div>
+        <div class="edu-item">
+          <h4>Pre-University (PCMC)</h4>
+          <div class="meta">Sri Chaitanya PU College, Bengaluru · 2020 – 2022</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap reveal">
+    
+    <h2 class="sec-title">Experience.</h2>
+    <p class="sec-sub">Intern, Python Developer &amp; Automation — CSIR–National Aerospace Laboratories (NAL)</p>
+    <div class="stat-panel glass">
+      <div class="stat-num">40%</div>
+      <div class="stat-text">
+        <h3>Cut in manual processing effort</h3>
+        <p>Built a Python-based internal tool that automated multi-step research workflows across data ingestion, validation, and report generation stages.</p>
+        <p>Designed and implemented configurable rule engines with deterministic logic to enforce compliance criteria, replacing error-prone manual checks with a reliable, repeatable pipeline.</p>
+        <div class="role-line">December 2025 – April 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap reveal">
+   
+    <h2 class="sec-title">Projects.</h2>
+    <p class="sec-sub">Three projects, three different problems — a rule engine, a live dashboard, and an IoT system.</p>
+
+    <div class="proj-list">
+      <div class="proj-card glass">
+        <div>
+          <div class="proj-index">01</div>
+          <h3>Certification Compliance Check Tool</h3>
+          <div class="proj-date">Python · January 2026</div>
+        </div>
+        <div>
+          <ul>
+            <li>Automated compliance verification across multiple certification criteria using configurable rule engines, processing hazard-level tables and logic-driven flowcharts into structured audit outputs.</li>
+            <li>Eliminated manual cross-checking, delivering consistent, reproducible evaluation results across all certification inputs.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Rule Engines</span><span class="tag">Automation</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card glass">
+        <div>
+          <div class="proj-index">02</div>
+          <h3>Cloudburst Prediction System</h3>
+          <div class="proj-date">JavaScript, HTML, CSS, API Integration · Jul – Aug 2025</div>
+        </div>
+        <div>
+          <ul>
+            <li>Designed and deployed a dynamic cloudburst prediction dashboard combining real-time weather APIs with interactive visualizations built in Chart.js and D3.js.</li>
+            <li>Shipped rain-probability mapping, temperature trend analysis, multi-day forecasting, and geo-specific analytics for faster decision-making.</li>
+          </ul>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Chart.js / D3.js</span><span class="tag">API Integration</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card glass">
+        <div>
+          <div class="proj-index">03</div>
+          <h3>Smart Attendance Capturing System</h3>
+          <div class="proj-date">IoT, Raspberry Pi Zero 2W, Python · Feb – Mar 2024</div>
+        </div>
+        <div>
+          <ul>
+            <li>Built an IoT-based attendance system using Raspberry Pi Zero 2W, Python, and OpenCV for face recognition, integrated with an RFID reader.</li>
+            <li>Used MySQL/SQLite for secure record storage and secure API communication, improving accuracy through the combination of face recognition, RFID, and database storage.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">Raspberry Pi</span><span class="tag">MySQL / SQLite</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap reveal">
+    
+    <h2 class="sec-title">Skills.</h2>
+    <div class="skill-grid">
+      <div class="skill-col glass">
+        <h4>Programming &amp; Querying</h4>
+        <ul><li>Java</li><li>Python</li><li>SQL</li></ul>
+      </div>
+      <div class="skill-col glass">
+        <h4>Backend</h4>
+        <ul><li>REST API Integration</li><li>API Design</li><li>Rule-based Automation</li><li>Data Processing</li></ul>
+      </div>
+      <div class="skill-col glass">
+        <h4>Technical</h4>
+        <ul><li>Core Java</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li></ul>
+      </div>
+      <div class="skill-col glass">
+        <h4>Concepts</h4>
+        <ul><li>OOP</li><li>IoT Integration</li><li>Data Wrangling</li><li>SDLC · Agile</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap reveal">
+    <span class="sec-eyebrow"> Certifications &amp; Achievements</span>
+    <h2 class="sec-title">Proof of work.</h2>
+    <div class="cert-grid">
+      <div class="cert-card glass">
+        <h4>Google Advanced Data Analytics</h4>
+        <div class="meta">Coursera · 2025</div>
+        <p>Hands-on projects in Python, SQL, statistics, visualization, and predictive modeling.</p>
+      </div>
+      <div class="cert-card glass">
+        <h4>Hackathon Finalist</h4>
+        <div class="meta">Top 20 of 80+ teams</div>
+        <p>University-level hackathon, recognized for developing a smart project under time pressure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="narrow reveal">
+    <div class="cta-panel glass">
+      <h2>Let's build something reliable.</h2>
+      <p>Open to Full Stack, Python Developer, Software Devloper and Engineer and Data Analyst roles.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:harshil9399@gmail.com">Email me</a>
+        <a class="btn btn-glass" href="https://www.linkedin.com/in/harshil9399" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="mailto:harshil9399@gmail.com">harshil9399@gmail.com</a>
+      <a href="tel:+917019877102">+91 70198 77102</a>
+      <a href="https://www.linkedin.com/in/harshil9399" target="_blank" rel="noopener">linkedin.com/in/harshil9399</a>
+      <a href="resume.pdf" download>Résumé (PDF)</a>
+    </div>
+    <div class="fine">© 2026 Harshil G · English, Kannada, Hindi</div>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.1});
+  els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
